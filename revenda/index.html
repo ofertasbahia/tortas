@@ -177,7 +177,7 @@ footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
       </form>
     </div>
     <div class="terms">
-      <div><b>Preços</b>Valores de revenda por unidade ou peça inteira, válidos para dezembro de 2026.</div>
+      <div><b>Preços</b>Valores de revenda por unidade ou peça inteira, válidos para pedidos feitos a partir de 07/12/2026.</div>
       <div><b>Pagamento</b>Pix, chave CNPJ <code id="pix">20.682.636/0002-59</code><button class="copy" type="button" id="copypix">Copiar</button>, ou como combinado com o parceiro.</div>
       <div><b>Entrega ou retirada</b>Pedidos com no mínimo 48 h de antecedência. A modalidade depende da localidade e deve ser consultada: entrega no seu endereço, quando atendemos a região, ou retirada na nossa produção, em Pernambués.</div>
     </div>
@@ -206,7 +206,7 @@ footer{padding-block:22px 10px; font-size:.76rem; color:var(--suave)}
 </div>
 <script>
 const WA = '5571996113533';
-const T12 = [['12 fatias',130],['8 fatias',75]];
+const T12 = [['12 fatias',140],['8 fatias',80]];
 // [id, nome, descrição, foto, ilustrativa?, opções [rótulo, preço]]
 const CATS = [
  {id:'tortas', nome:'Tortas doces', nota:'Inteiras, doce na medida', itens:[
@@ -217,10 +217,10 @@ const CATS = [
   ['havaiana','Torta Havaiana','Coco e abacaxi com chantilly','havaiana.jpg',0,T12],
   ['quindim','Torta de Quindim','Recheio de coco e duas camadas de quindim','quindim.jpg',0,T12],
   ['ninho','Torta Ninho com Nutella','','',0,T12],
-  ['alema','Torta Alemã','Biscoito, creme de chocolate branco e cobertura meio amarga','alema.jpg',1,[['Inteira',130]]],
-  ['cheesecake','Cheesecake de morango','Base de biscoito e calda de morango','cheesecake.jpg',0,[['Inteira',90],['Individual',13]]],
-  ['bulgara','Torta Búlgara','','bulgara2.jpg',1,[['Inteira',75]]],
-  ['tapioca','Torta de Tapioca','','',0,[['12 fatias',130],['8 fatias',75]]],
+  ['alema','Torta Alemã','Biscoito, creme de chocolate branco e cobertura meio amarga','alema.jpg',1,[['Inteira',140]]],
+  ['cheesecake','Cheesecake de morango','Base de biscoito e calda de morango','cheesecake.jpg',0,[['Inteira',97],['Individual',14]]],
+  ['bulgara','Torta Búlgara','','bulgara2.jpg',1,[['Inteira',80]]],
+  ['tapioca','Torta de Tapioca','','',0,[['12 fatias',140],['8 fatias',80]]],
  ]},
  {id:'salgadas', nome:'Tortas salgadas', nota:'Inteiras ou individual', itens:[
   ['t-camarao','Torta de Camarão','Creme de camarão, camarão refogado e requeijão','camarao.jpg',0,[['8 fatias',150]]],
@@ -231,7 +231,7 @@ const CATS = [
   ['coxinha','Coxinha','','coxinha.jpg',1,[['Frango',5.8],['Frango com requeijão',5.8]]],
   ['pastel','Pastel de forno','','pastel.jpg',1,[['Frango',5.8],['Bacalhau',5.8],['Camarão',5.8],['Queijo',5.8]]],
   ['pastel-frito','Pastel frito de carne','','pastel-forno.jpg',1,[['Unidade',5.8]]],
-  ['empada','Empada','','empada.jpg',1,[['Frango',4.8],['Camarão',4.8],['Bacalhau',4.8]]],
+  ['empada','Empada','','empada.jpg',1,[['Frango',4.9],['Camarão',4.9],['Bacalhau',4.9]]],
   ['quibe','Quibe de carne','','kibe.jpg',1,[['Unidade',5.8]]],
   ['saltenha','Saltenha de carne','','saltenha.jpg',1,[['Unidade',5.8]]],
   ['enroladinho','Enroladinho','Sob consulta','enroladinho.jpg',1,[['Misto',5.8],['Salsicha',5.8]]],
@@ -239,14 +239,14 @@ const CATS = [
   ['banana-real','Banana real','Sob consulta','banana-real.jpg',1,[['Unidade',5.8]]],
  ]},
  {id:'doces', nome:'Doces individuais', nota:'Preço por unidade', itens:[
-  ['quindim-un','Quindim','','quindim-un.jpg',0,[['Unidade',7]]],
-  ['brownie-un','Brownie','','brownie-un.jpg',1,[['Unidade',6.5]]],
-  ['pudim','Pudim individual','','pudim.jpg',1,[['Unidade',7]]],
-  ['petit','Petit gâteau','','petit.jpg',1,[['Unidade',11]]],
-  ['docinhos','Docinhos','','',0,[['Brigadeiro (granulado 100% chocolate Melken)',4.5],['Beijinho',4.5],['Casadinho',4.5],['Bombom de nozes',4.9]]],
+  ['quindim-un','Quindim','','quindim-un.jpg',0,[['Unidade',7.5]]],
+  ['brownie-un','Brownie','','brownie-un.jpg',1,[['Unidade',7]]],
+  ['pudim','Pudim individual','','pudim.jpg',1,[['Unidade',7.5]]],
+  ['petit','Petit gâteau','','petit.jpg',1,[['Unidade',12]]],
+  ['docinhos','Docinhos','','',0,[['Brigadeiro (granulado 100% chocolate Melken)',4.9],['Beijinho',4.9],['Casadinho',4.9],['Bombom de nozes',5.3]]],
  ]},
  {id:'bolos', nome:'Bolos caseiros', nota:'Bolo inteiro', itens:[
-  ['bolo','Bolo caseiro','Bolo inteiro, R$ 65 cada sabor','bolo.jpg',0,[['Ameixa',65],['Cenoura com cobertura',65],['Chocolate com cobertura',65],['Formigueiro',65],['Laranja',65],['Mesclado',65],['Tradicional',65]]],
+  ['bolo','Bolo caseiro','Bolo inteiro, R$ 70 cada sabor; ameixa R$ 65','bolo.jpg',0,[['Ameixa',65],['Cenoura com cobertura',70],['Chocolate com cobertura',70],['Formigueiro',70],['Laranja',70],['Mesclado',70],['Tradicional',70]]],
  ]},
 ];
 
