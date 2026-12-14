@@ -77,6 +77,13 @@ p{margin:0}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
 .card{background:var(--leite); border:1px solid var(--linha); border-radius:6px; overflow:hidden; display:flex; flex-direction:column}
 .card[hidden]{display:none}
+.gh{grid-column:1/-1; border-bottom:1px solid var(--cacau); padding:22px 0 8px}
+.gh h2{font-size:clamp(1.7rem,4vw,2.2rem)}
+.gh p{font-size:.88rem; color:var(--suave); margin-top:2px}
+.gh.sm{border-bottom:0; padding:6px 0 0}
+.gh.sm h3{font-size:1.15rem; color:var(--terracota)}
+.gh[hidden]{display:none}
+.card.nofoto{border-top:3px solid var(--caramelo)}
 .card .ph{position:relative; flex:none; aspect-ratio:16/10; background:var(--cacau); overflow:hidden}
 .card .ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
 @media (max-width:560px){.card .ph{aspect-ratio:16/9}}
@@ -225,7 +232,7 @@ footer{padding-block:26px 12px}
     <div class="order-grid">
       <div class="summary">
         <ul id="sumlist"></ul>
-        <p class="empty" id="sumempty">Nenhuma torta ainda. Toque em + nas tortas acima.</p>
+        <p class="empty" id="sumempty">Nenhum item ainda. Toque em + nas tortas e bolos acima.</p>
         <div class="tot"><span>Total</span><span id="sumtot">R$ 0</span></div>
         <p class="note" id="asknote" hidden>Torta sob consulta: confirmamos o valor por mensagem antes do Pix.</p>
       </div>
@@ -254,7 +261,7 @@ footer{padding-block:26px 12px}
 
 <div class="cartbar" id="cartbar">
   <div class="wrap">
-    <span><span id="cbn">0 tortas</span><b id="cbt">R$ 0</b></span>
+    <span><span id="cbn">0 itens</span><b id="cbt">R$ 0</b></span>
     <a class="btn" href="#pedido" id="finbtn">Finalizar pedido</a>
   </div>
 </div>
@@ -301,8 +308,17 @@ const P=[
  ['fruta','Tapioca','Tapioca com doce de leite','',0,{d:4},T(210,140)],
  ['sal','Camarão','Creme de camarão, camarão refogado e requeijão','camarao.jpg',0,{},[['Inteira',220]]],
  ['sal','Sertaneja','Fumeiro, banana-da-terra e requeijão','sertaneja.jpg',0,{},[['Inteira',160]]],
+ ['bolo','Bolo de Cenoura','Massa fofinha de cenoura com cobertura de chocolate','',0,{},[['Inteiro',90]],null,'Com cobertura'],
+ ['bolo','Bolo de Chocolate','Massa de chocolate com cobertura de chocolate','',0,{},[['Inteiro',90]],null,'Com cobertura'],
+ ['bolo','Bolo de Aipim','Bolo de aipim cremoso, com calda caramelizada','',0,{},[['Inteiro',140]],null,'Caseiros'],
+ ['bolo','Bolo de Tapioca','Bolo de tapioca com coco, com calda caramelizada','',0,{},[['Inteiro',140]],null,'Caseiros'],
+ ['bolo','Bolo de Laranja','Massa leve feita com suco de laranja','',0,{},[['Inteiro',80]],null,'Caseiros'],
+ ['bolo','Bolo Formigueiro','Massa branca salpicada de granulado de chocolate','',0,{},[['Inteiro',80]],null,'Caseiros'],
+ ['bolo','Bolo Mesclado','Massa branca e massa de chocolate na mesma fatia','',0,{},[['Inteiro',80]],null,'Caseiros'],
+ ['bolo','Bolo de Ameixa','Massa caseira com pedaços de ameixa','',0,{},[['Inteiro',80]],null,'Caseiros'],
+ ['bolo','Bolo Tradicional','O bolo simples de vó, de massa amanteigada, para acompanhar o café','',0,{},[['Inteiro',80]],null,'Caseiros'],
 ];
-const CATS=[['all','Todas'],['choc','Chocolate'],['fruta','Frutas e baianas'],['sal','Salgadas']];
+const CATS=[['all','Todas'],['choc','Chocolate'],['fruta','Frutas e baianas'],['sal','Salgadas'],['bolo','Bolos']];
 const brl=v=>'R$ '+v.toLocaleString('pt-BR');
 const dots=n=>'<span class="dots">'+[0,1,2,3,4].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')+'</span>';
 const qty={}, lines={};
@@ -436,11 +452,14 @@ const INFO={
 "Na loja, também sai a fatia, sozinha ou com a salada de folhas da casa."
 ]
 };
-P.forEach(([cat,nome,sub,foto,ilus,sc,sizes,badge],pi)=>{
-  const el=document.createElement('article'); el.className='card'; el.dataset.cat=cat;
+let lastGrp=null;
+P.forEach(([cat,nome,sub,foto,ilus,sc,sizes,badge,grp],pi)=>{
+  if(cat==='bolo'&&lastGrp===null) grid.insertAdjacentHTML('beforeend','<div class="gh" data-cat="bolo"><h2>Bolos</h2><p>Bolos caseiros inteiros, feitos na nossa produção.</p></div>');
+  if(grp&&grp!==lastGrp){grid.insertAdjacentHTML('beforeend',`<div class="gh sm" data-cat="${cat}"><h3>${grp}</h3></div>`); lastGrp=grp;}
+  const el=document.createElement('article'); el.className='card'+(cat==='bolo'?' nofoto':''); el.dataset.cat=cat;
   const scales=[sc.c!=null&&['cacau','Cacau',sc.c], sc.f!=null&&['fruta','Fruta',sc.f], sc.d!=null&&['doce','Doçura',sc.d]].filter(Boolean)
     .map(([k,l,n])=>`<span class="sc ${k}">${l} ${dots(n)}</span>`).join('');
-  el.innerHTML=`<div class="ph">${foto?`<img src="img/${foto}" alt="Torta ${nome}" loading="lazy">`:'<span class="soon">Foto em breve</span>'}${ilus?'<span class="ilus">Foto ilustrativa</span>':''}${badge?`<span class="award" role="img" aria-label="Top 10 de Salvador no Concurso de Tortas do Correio e Alô Alô Bahia"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="aw${pi}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="48" class="o"/><circle cx="50" cy="50" r="29" class="i"/><text class="r"><textPath href="#aw${pi}" textLength="228">Concurso de Tortas · Correio e Alô Alô Bahia ·</textPath></text><text x="50" y="47" class="t1">TOP</text><text x="50" y="66" class="t2">10</text></svg></span>`:''}</div>
+  el.innerHTML=(cat==='bolo'?'':`<div class="ph">${foto?`<img src="img/${foto}" alt="Torta ${nome}" loading="lazy">`:'<span class="soon">Foto em breve</span>'}${ilus?'<span class="ilus">Foto ilustrativa</span>':''}${badge?`<span class="award" role="img" aria-label="Top 10 de Salvador no Concurso de Tortas do Correio e Alô Alô Bahia"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="aw${pi}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><circle cx="50" cy="50" r="48" class="o"/><circle cx="50" cy="50" r="29" class="i"/><text class="r"><textPath href="#aw${pi}" textLength="228">Concurso de Tortas · Correio e Alô Alô Bahia ·</textPath></text><text x="50" y="47" class="t1">TOP</text><text x="50" y="66" class="t2">10</text></svg></span>`:''}</div>`)+`
    <div class="in"><div><div class="ttl"><h3>${nome}</h3>${INFO[nome]?`<button type="button" class="infob" data-p="${pi}" aria-label="Saiba mais sobre ${nome}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Saiba mais</span></button>`:''}</div><p class="sub">${sub}</p></div>${scales?`<div class="scales">${scales}</div>`:''}<div class="sizes"></div></div>`;
   const box=el.querySelector('.sizes');
   sizes.forEach(([lbl,pr],i)=>{
@@ -454,7 +473,7 @@ const fl=document.getElementById('filters');
 CATS.forEach(([k,l],i)=>fl.insertAdjacentHTML('beforeend',`<button type="button" data-f="${k}" aria-pressed="${i===0}">${l}</button>`));
 fl.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return;
   fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  grid.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.cat===b.dataset.f));});
+  grid.querySelectorAll('.card,.gh').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.cat===b.dataset.f));});
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-d]'); if(!b)return;
   const st=b.parentElement,k=st.dataset.k; qty[k]=Math.max(0,qty[k]+ +b.dataset.d);
   st.querySelector('output').textContent=qty[k]; st.classList.toggle('on',qty[k]>0); render();});
@@ -468,7 +487,7 @@ function render(){
   document.getElementById('sumempty').hidden=sel.length>0;
   document.getElementById('asknote').hidden=!ask;
   document.getElementById('sumtot').textContent=brl(tot)+(ask?' +':'');
-  document.getElementById('cbn').textContent=n+(n===1?' torta':' tortas');
+  document.getElementById('cbn').textContent=n+(n===1?' item':' itens');
   document.getElementById('cbt').textContent=brl(tot)+(ask?' +':'');
   document.getElementById('cartbar').classList.toggle('show',n>0);
   const nome=document.getElementById('f-nome').value.trim(), data=document.getElementById('f-data').value, obs=document.getElementById('f-obs').value.trim();
